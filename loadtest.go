@@ -521,7 +521,10 @@ func (tm *TestManager) runUser(ctx context.Context, testRunID int64, host string
 	defer wg.Done()
 
 	client := &http.Client{
-		Timeout: 30 * time.Second,
+		Timeout:   30 * time.Second,
+		Transport: publicOnlyTransport(),
+		// Redirects are followed by the same transport, so a redirect to an
+		// internal address fails at dial time too.
 	}
 
 	// Normalize host to a valid URL
