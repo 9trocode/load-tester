@@ -57,8 +57,10 @@ func TestIsBlockedAddrTransitionRanges(t *testing.T) {
 	for _, s := range []string{
 		"64:ff9b::a9fe:a9fe",   // NAT64 of 169.254.169.254
 		"64:ff9b:1::a9fe:a9fe", // local-use NAT64
-		"2002:a9fe:a9fe::",     // 6to4
-		"2001:0:a9fe:a9fe::",   // Teredo
+		"168.63.129.16",        // Azure WireServer
+		"::ffff:168.63.129.16",
+		"2002:a9fe:a9fe::",   // 6to4
+		"2001:0:a9fe:a9fe::", // Teredo
 		"::ffff:169.254.169.254",
 		"::ffff:10.0.0.1",
 	} {
