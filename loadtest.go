@@ -1003,7 +1003,7 @@ func (tm *TestManager) HandleGetRunningTests(w http.ResponseWriter, r *http.Requ
 		runningTests = append(runningTests, map[string]interface{}{
 			"test_id":     testCtx.TestRun.ID,
 			"test_uuid":   testUUID,
-			"host":        testCtx.TestRun.Host,
+			"host":        publicHost(testCtx.TestRun.Host, testCtx.TestRun.MaskHost),
 			"mask_host":   testCtx.TestRun.MaskHost,
 			"total_users": testCtx.TestRun.TotalUsers,
 			"duration":    testCtx.TestRun.Duration,
@@ -1069,7 +1069,7 @@ func (tm *TestManager) HandleGetHistoricalMetrics(w http.ResponseWriter, r *http
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(map[string]interface{}{
 		"id":             testRun.ID,
-		"host":           testRun.Host,
+		"host":           publicHost(testRun.Host, testRun.MaskHost),
 		"total_requests": testRun.TotalRequests,
 		"success_count":  testRun.SuccessCount,
 		"error_count":    testRun.ErrorCount,
