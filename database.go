@@ -17,26 +17,29 @@ import (
 const migrationsDir = "./migrations"
 
 type TestRun struct {
-	ID                    int64             `json:"id"`
-	UUID                  string            `json:"uuid"`
-	Host                  string            `json:"host"`
-	MaskHost              bool              `json:"mask_host"`
-	TotalUsers            int               `json:"total_users"`
-	RampUpSec             int               `json:"ramp_up_sec"`
-	Duration              int               `json:"duration"`
-	Status                string            `json:"status"`
-	StartedAt             time.Time         `json:"started_at"`
-	CompletedAt           *time.Time        `json:"completed_at,omitempty"`
-	TotalRequests         int64             `json:"total_requests"`
-	SuccessCount          int64             `json:"success_count"`
-	ErrorCount            int64             `json:"error_count"`
-	AvgLatency            float64           `json:"avg_latency"`
-	MinLatency            float64           `json:"min_latency"`
-	MaxLatency            float64           `json:"max_latency"`
-	RPS                   float64           `json:"rps"`
-	Method                string            `json:"method,omitempty"`
-	Body                  string            `json:"body,omitempty"`
-	Headers               map[string]string `json:"headers,omitempty"`
+	ID            int64      `json:"id"`
+	UUID          string     `json:"uuid"`
+	Host          string     `json:"host"`
+	MaskHost      bool       `json:"mask_host"`
+	TotalUsers    int        `json:"total_users"`
+	RampUpSec     int        `json:"ramp_up_sec"`
+	Duration      int        `json:"duration"`
+	Status        string     `json:"status"`
+	StartedAt     time.Time  `json:"started_at"`
+	CompletedAt   *time.Time `json:"completed_at,omitempty"`
+	TotalRequests int64      `json:"total_requests"`
+	SuccessCount  int64      `json:"success_count"`
+	ErrorCount    int64      `json:"error_count"`
+	AvgLatency    float64    `json:"avg_latency"`
+	MinLatency    float64    `json:"min_latency"`
+	MaxLatency    float64    `json:"max_latency"`
+	RPS           float64    `json:"rps"`
+	Method        string     `json:"method,omitempty"`
+	// Body and Headers often carry credentials (tokens, passwords). They are
+	// kept for the run itself but never returned by the API: history, status
+	// and report are readable by anyone who has the test's id.
+	Body                  string            `json:"-"`
+	Headers               map[string]string `json:"-"`
 	MaxConcurrentRequests int               `json:"max_concurrent_requests,omitempty"`
 	ErrorThreshold        float64           `json:"error_threshold,omitempty"`
 	StoppedByCircuit      bool              `json:"stopped_by_circuit,omitempty"`
